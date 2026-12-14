@@ -2,16 +2,21 @@
 
 Windows에서 Google Chrome의 공식 TikTok Shop Affiliate Center 화면으로 크리에이터 태그와 Target Collaboration을 운영합니다. Node.js 22.14 이상과 Chrome이 필요합니다.
 
-## 새 PC에서 시작
+## Windows·Google Chrome 초기 설정
+
+새 PC에서 clone한 폴더를 Codex로 열고 **“TikTok UEKA 초기 환경 맞춰줘. Windows와 Google Chrome 기준으로 설치 확인하고 초기 설정까지 해줘.”**라고 입력하세요. Codex 없이 직접 설치할 때는 PowerShell에서 아래 명령을 실행하면 됩니다.
 
 ```powershell
 git clone https://github.com/minjun7178/tiktok-ueka.git
 cd tiktok-ueka
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
-npm.cmd start
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-`npm start`는 `.local/config.json`을 예시에서 처음 한 번 생성합니다. 예시의 계정 ID와 상품 ID는 자리표시자입니다. 담당자가 승인받은 Shop 계정과 상품을 입력하고 `npm run login`을 실행합니다. 새로 열린 전용 Chrome에서 로그인과 인증을 완료한 뒤 터미널에서 Enter를 누릅니다.
+`setup.ps1`은 Node.js 22.14 이상과 PC에 설치된 **Google Chrome**을 확인합니다. Windows의 `winget`으로 필요한 프로그램을 설치하고, 잠긴 버전의 npm 의존성을 설치한 뒤 환경 검사와 `.local/config.json` 초기 생성을 완료합니다. 같은 명령을 다시 실행해도 기존 로컬 설정은 유지됩니다.
+
+설치 창에서 Windows 승인을 요청하면 담당자가 확인합니다. `winget`을 사용할 수 없는 PC는 Node.js 22.14 이상과 Google Chrome을 직접 설치한 뒤 같은 명령을 다시 실행합니다.
+
+초기 설정의 계정·상품 ID는 자리표시자입니다. 담당자가 `.local/config.json`에 실제 Shop 이름과 ID를 입력하고 `npm.cmd run login`을 실행합니다. 별도로 열린 **전용 Google Chrome 창**에서 로그인과 필요한 인증을 완료한 뒤 터미널에서 Enter를 누릅니다.
 
 ## 새 캠페인
 

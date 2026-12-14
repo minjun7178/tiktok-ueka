@@ -36,7 +36,9 @@ export async function main(args=process.argv.slice(2)){
  const c=command==='start'?await initConfig():await loadConfig();
  if(command==='start'||command==='show'){
   if(command==='start'){const result=await doctor();console.log(JSON.stringify(result,null,2));if(!result.ok){console.log('Windows: powershell -ExecutionPolicy Bypass -File .\\setup.ps1');process.exitCode=1;}}
-  console.log(formatSettings(c,await history()));if(command==='start')console.log('\n설치 확인 → npm run login (사용자가 로그인·인증) → npm run config → 수정 요청 확인 → 별도 발송 요청 후 plan/preflight/send');return;
+  console.log(formatSettings(c,await history()));
+  if(command==='start')console.log('\n설치 확인 → .local/config.json에 Shop 정보 입력 → npm run login (전용 Google Chrome) → npm run config → 별도 발송 요청 후 plan/preflight/send');
+  return;
  }
  const cp=checkpointPath(c),folder=campaignFolder(c);
  if(command==='status'){try{const s=await readJson(cp);console.log(JSON.stringify({campaign_id:c.campaign_id,status:s.status,counts:s.counts,tags:s.tags.map(t=>({tag:t.tag_name,status:t.status,invited:t.selected_count,delivered:t.message_delivered_count,restricted:t.message_restricted_count,unverified:t.message_unverified_count}))},null,2));}catch(e){if(e.code!=='ENOENT')throw e;console.log(JSON.stringify({campaign_id:c.campaign_id,status:'NO_LOCAL_CHECKPOINT',completed_history:(await history()).filter(r=>r.campaign_id===c.campaign_id)},null,2));}return;}

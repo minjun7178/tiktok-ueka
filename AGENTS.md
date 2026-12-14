@@ -1,6 +1,6 @@
 # TikTok UEKA 운영 지침
 
-- `start`, 설치, 로그인, 설정 확인은 준비 단계다. Windows에서 Node.js 22.14+, Chrome, 잠긴 npm 의존성 버전을 `npm run doctor`로 확인한다.
+- 새 PC에서 “초기 환경 맞춰줘”, 설치 또는 첫 실행 요청을 받으면 Windows PowerShell에서 `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1`을 실행한다. 스크립트가 Node.js 22.14+, Google Chrome, 잠긴 npm 의존성을 확인·설치하고 로컬 예시 설정을 만든다. 실제 Shop 정보가 입력되면 `npm.cmd run login`을 사용할 수 있다. 로그인·인증은 전용 Google Chrome 창에서 담당자가 완료한다.
 - 실제 캠페인은 `.local/config.json`을 읽는다. 계정, 복제 원본, 전체 태그와 예상 인원, 기간과 만료일, 상품, 상품별 표준·Shop Ads 수수료, 초대 본문, 샘플 설정, 메시지 여부·본문, 중복 이동 방식과 복구 규칙을 한 번에 보여준다. 사용자에게 `이대로 시작해도 될까요?`라고 묻고 승인받은 뒤 발송 CLI를 사용한다. 당일 사전 점검과 터미널 확인 문구가 필요하다.
 - 대상 태그를 화면에서 검증한다. 이전 초대와 겹치는 인원은 승인한 경우에만 이번 초대로 이동한다. 초대 본문과 상품·수수료를 배치마다 검증한다. 이미 누른 Send·Share 후 확인이 지연되면 체크포인트와 공식 초대 목록을 대조한다.
 - 태그에는 최대 50명을 넣는다. 태깅과 신규 크리에이터 추가는 별도 요청과 해당 실행 확인 문구가 필요하다. 미태그 선별은 현재 Manage Creators 화면을 기준으로 한다.
