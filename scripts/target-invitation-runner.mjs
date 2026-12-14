@@ -198,7 +198,9 @@ export async function selectDate(page, dateInput) {
       const direction = delta > 0 ? 'right' : 'left';
       await corePicker.locator(`.core-picker-header-icon:has(svg.arco-icon-${direction})`).click();
       const next = new Date(Date.UTC(shownYear, shownMonth - 1 + Math.sign(delta), 1));
-      const expected = new RegExp(`^${next.getUTCMonth() + 1}\\s*/\\s*${next.getUTCFullYear()}$`);
+      const expectedMonth = next.getUTCMonth() + 1;
+      const monthPattern = expectedMonth < 10 ? `0?${expectedMonth}` : String(expectedMonth);
+      const expected = new RegExp(`^${monthPattern}\\s*/\\s*${next.getUTCFullYear()}$`);
       await header.filter({ hasText: expected }).waitFor({ state: 'visible', timeout: 5_000 });
     }
     const cell = corePicker.locator('.core-picker-cell-in-view').filter({

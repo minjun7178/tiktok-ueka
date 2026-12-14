@@ -1,9 +1,9 @@
 {
-  "name": "celdyque-tiktok-outreach",
-  "version": "1.0.0",
+  "name": "tiktok-ueka",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "CELDYQUE TikTok creator tagging and two-product Target Collaboration, operated through the official Chrome UI",
+  "description": "TikTok Shop creator tagging and Target Collaboration through the official Chrome UI",
   "engines": {
     "node": ">=22.14"
   },
@@ -22,6 +22,18 @@
     "tags:lv3:plan": "node scripts/lv3up-tagging.mjs plan",
     "tags:lv3:run": "node scripts/lv3up-tagging.mjs run",
     "tags:lv3:status": "node scripts/lv3up-tagging.mjs status",
+    "tags:level:plan": "node scripts/level-tagging.mjs plan",
+    "tags:level:run": "node scripts/level-tagging.mjs run",
+    "tags:level:status": "node scripts/level-tagging.mjs status",
+    "tags:recent:plan": "node scripts/new-cohort-tagging.mjs plan",
+    "tags:recent:run": "node scripts/new-cohort-tagging.mjs run",
+    "tags:recent:status": "node scripts/new-cohort-tagging.mjs status",
+    "creators:inspect": "node scripts/targeted-creator-cohort.mjs inspect",
+    "creators:discover": "node scripts/targeted-creator-cohort.mjs discover",
+    "creators:plan": "node scripts/targeted-creator-cohort.mjs plan",
+    "creators:tag": "node scripts/targeted-creator-cohort.mjs run",
+    "creators:audit": "node scripts/targeted-creator-cohort.mjs audit",
+    "creators:status": "node scripts/targeted-creator-cohort.mjs status",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
