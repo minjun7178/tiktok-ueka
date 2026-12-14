@@ -16,7 +16,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 
 설치 창에서 Windows 승인을 요청하면 담당자가 확인합니다. `winget`을 사용할 수 없는 PC는 Node.js 22.14 이상과 Google Chrome을 직접 설치한 뒤 같은 명령을 다시 실행합니다.
 
-초기 설정의 계정·상품 ID는 자리표시자입니다. 담당자가 `.local/config.json`에 실제 Shop 이름과 ID를 입력하고 `npm.cmd run login`을 실행합니다. 별도로 열린 **전용 Google Chrome 창**에서 로그인과 필요한 인증을 완료한 뒤 터미널에서 Enter를 누릅니다.
+초기 설정의 계정·상품 ID는 자리표시자입니다. 담당자가 `.local/config.json`에 실제 Shop 이름과 ID를 입력하고 `npm.cmd run login`을 실행합니다. 전용 Google Chrome이 [미국 Seller Center 로그인](https://seller-us.tiktok.com/account/login)을 엽니다. 같은 탭에서 로그인·인증을 완료하고 Shop 홈이 뜨면 터미널에서 Enter를 누릅니다.
 
 ## 새 캠페인
 

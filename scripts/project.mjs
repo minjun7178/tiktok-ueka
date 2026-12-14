@@ -7,6 +7,9 @@ import {doctor} from './doctor.mjs';
 import {root,readJson,writeJson,loadConfig,initConfig,projectPath,configHash,campaignFolder,checkpointPath,history,assertNotCompleted,buildProjectPlan,assertFreshStart,formatSettings,isTaggedCampaign,assertConfiguredCampaign} from './project-config.mjs';
 import {kstDate} from './lv4-vvip-core.mjs';
 
+const usSellerCenterLogin = 'https://seller-us.tiktok.com/account/login';
+const usSellerCenterHome = 'https://seller-us.tiktok.com/homepage';
+
 async function planFor(config) {
  const tags=isTaggedCampaign(config)?null:await readJson(projectPath(config.tag_snapshot));
  return buildProjectPlan(config,tags);
@@ -65,7 +68,8 @@ export async function main(args=process.argv.slice(2)){
  const {launchProfile}=await import('./browser-profile.mjs');const context=await launchProfile();const page=context.pages()[0]||await context.newPage();page.setDefaultTimeout(30000);
  try{
   if(command==='login'){
-   await page.goto('https://seller-global-us.tiktok.com/homepage',{waitUntil:'domcontentloaded'});console.log('열린 Chrome에서 CELDYQUE US 로그인·OTP·CAPTCHA를 직접 완료하세요.');
+   await page.goto(usSellerCenterLogin,{waitUntil:'domcontentloaded'});
+   console.log('열린 Chrome에서 US Seller Center 로그인·OTP·CAPTCHA를 직접 완료하세요.');
    const rl=readline.createInterface({input:process.stdin,output:process.stdout});try{await rl.question('로그인을 완료한 뒤 Enter: ');}finally{rl.close();}
    await page.getByText(c.shop_name,{exact:true}).first().waitFor({state:'visible',timeout:60000});
    const url=new URL('https://affiliate-global.tiktok.com/affiliate/collaboration/target-invitation');url.searchParams.set('shop_id',c.shop_id);url.searchParams.set('shop_region',c.shop_region);await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
@@ -75,7 +79,8 @@ export async function main(args=process.argv.slice(2)){
   const state=await planFor(c);const evidence=path.join(folder,'preflight-'+Date.now());await fs.mkdir(evidence,{recursive:true});
   await page.addInitScript(()=>{window.__blockedWrites=0;document.addEventListener('click',event=>{const button=event.target.closest('button');if(button&&/^(?:Send|Share|Save draft)$/.test(button.innerText.trim())){event.preventDefault();event.stopImmediatePropagation();window.__blockedWrites++;}},true);});
   try{
-   await page.goto('https://seller-global-us.tiktok.com/homepage',{waitUntil:'domcontentloaded'});await page.getByText(c.shop_name,{exact:true}).first().waitFor({state:'visible',timeout:60000});
+   await page.goto(usSellerCenterHome,{waitUntil:'domcontentloaded'});
+   await page.getByText(c.shop_name,{exact:true}).first().waitFor({state:'visible',timeout:60000});
    let offer;
    let pilot;
    let sample_approval;
